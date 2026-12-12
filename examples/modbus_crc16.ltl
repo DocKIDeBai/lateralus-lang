@@ -1,0 +1,58 @@
+// Native port of examples/modbus_crc16.py. Synthetic frames only.
+// CRC-16/MODBUS: init 65535, reflected polynomial 40961, xorout 0.
+
+fn update_crc(state: int, byte: int) -> int {
+    let crc: int = state ^ byte
+    let bit = 0
+    while bit < 8 {
+        if (crc & 1) != 0 {
+            crc = (crc >> 1) ^ 40961
+        } else {
+            crc = crc >> 1
+        }
+        bit = bit + 1
+    }
+    return crc
+}
+
+fn request_crc(address: int, start: int, count: int) -> int {
+    let crc = 65535
+    let start_high: int = start >> 8
+    let start_low: int = start & 255
+    let count_high: int = count >> 8
+    let count_low: int = count & 255
+    let payload = [address, 3, start_high, start_low, count_high, count_low]
+    let i = 0
+    while i < 6 {
+        crc = update_crc(crc, payload[i])
+        i = i + 1
+    }
+    return crc
+}
+
+fn batch_checksum(frames: int) -> int {
+    let total = 0
+    let i = 0
+    while i < frames {
+        let address = i % 247 + 1
+        let start = (i * 31) % 60000
+        let count = i % 125 + 1
+        total = total + request_crc(address, start, count)
+        i = i + 1
+    }
+    return total
+}
+
+fn main() {
+    let digits = [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    let crc = 65535
+    let i = 0
+    while i < 9 {
+        crc = update_crc(crc, digits[i])
+        i = i + 1
+    }
+    println(crc)
+    println(update_crc(update_crc(65535, 2), 7))
+    println(request_crc(1, 0, 10))
+    println(batch_checksum(25000))
+}

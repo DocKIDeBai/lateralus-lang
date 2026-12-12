@@ -43,7 +43,7 @@ fn batch_checksum(frames: int) -> int {
     return total
 }
 
-fn main() {
+fn main() -> void {
     let digits = [49, 50, 51, 52, 53, 54, 55, 56, 57]
     let crc = 65535
     let i = 0

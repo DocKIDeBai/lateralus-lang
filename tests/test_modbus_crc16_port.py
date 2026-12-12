@@ -2,12 +2,12 @@
 
 import importlib.util
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("modbus_crc16_reference", ROOT / "examples/modbus_crc16.py")
@@ -63,7 +63,8 @@ class TestModbusCRC16Port(unittest.TestCase):
                 sys.executable, "-m", "lateralus_lang", "c", "examples/modbus_crc16.ltl",
                 "-o", str(c_file),
             ], cwd=ROOT, check=True, capture_output=True, text=True, timeout=60)
-            subprocess.run([cc, "-O2", "-std=c99", str(c_file), "-lm", "-o", str(binary)],
+            subprocess.run([cc, "-O2", "-std=c99", "-Werror=return-type", str(c_file),
+                            "-lm", "-o", str(binary)],
                            cwd=ROOT, check=True, capture_output=True, text=True, timeout=60)
             native = subprocess.check_output([str(binary)], cwd=ROOT, text=True, timeout=30)
         python = subprocess.check_output([sys.executable, "examples/modbus_crc16.py"],

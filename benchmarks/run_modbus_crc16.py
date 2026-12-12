@@ -1,7 +1,6 @@
 """Check equal output, then time full Python/native processes in alternating order."""
 
 import json
-from pathlib import Path
 import platform
 import shutil
 import statistics
@@ -9,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 

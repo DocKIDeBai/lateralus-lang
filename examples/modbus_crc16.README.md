@@ -55,9 +55,10 @@ No third-party test package is required. There are three test methods:
   comparison with Python, and a second calculation of the full batch total
   using the independent oracle.
 
-The native test skips when a C compiler is absent. On the recorded machine
-it ran and passed. The original repository-wide pytest suite was not run;
-pytest is not installed in the validation environment.
+The native test checks the generated C with `-Werror=return-type` and skips
+when a C compiler is absent. With Python 3.12.16 and GCC 14.2.0, all 2,065
+tests passed, including the native test. To run the suite with pytest
+installed, run `PYTHONPATH="$PWD" python -m pytest tests -q` from the repository root.
 
 The port annotates bitwise intermediates as `int` before constructing the
 payload array. On source revision `ac306684c57c5d7fbd06183fcc73c171c25479d8`,
@@ -78,8 +79,8 @@ same polynomial and bit-at-a-time algorithm; neither uses a lookup table or
 external CRC library.
 
 Recorded here: Python 3.12.16, Debian GCC 14.2.0, `-O2 -std=c99`.
-Median Python process time: 0.097921 s. Median native process time:
-0.002509 s. Ratio: 39.02x on this machine and workload. This is a local
+Median Python process time: 0.095675 s. Median native process time:
+0.002292 s. Ratio: 41.75x on this machine and workload. This is a local
 measurement, not a general language performance claim or a hardware/serial
 throughput measurement. Raw samples are in
 `benchmarks/results/modbus_crc16_results.json`.

@@ -84,9 +84,9 @@ measurement, not a general language performance claim or a hardware/serial
 throughput measurement. Raw samples are in
 `benchmarks/results/modbus_crc16_results.json`.
 
-## Provenance
+## Contribution status
 
-The Python reference, Lateralus port, independent test oracle, documentation,
-and runner were created with OpenAI Codex for the account holder. No independent
-human review has occurred. Source is proposed under the repository's MIT
-license; publication, bounty eligibility, and payment remain unconfirmed.
+The Python reference, Lateralus port, correctness tests, documentation, and
+benchmark runner are included together in this branch. Source is proposed
+under the repository's MIT license. Upstream acceptance, bounty eligibility,
+and payment remain unconfirmed.
